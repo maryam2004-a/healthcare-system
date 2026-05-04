@@ -1,0 +1,73 @@
+body {
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    background: #030052;
+    height: 100vh;
+    margin: 0;
+    
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* LOGIN BOX */
+form {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    width: 320px;
+
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+/* TITLE */
+h2 {
+    position: absolute;
+    top: 30px;
+    color: white;
+    font-size: 38px;
+}
+
+/* INPUTS */
+form input {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    outline: none;
+    transition: 0.3s;
+}
+
+form input:focus {
+    border-color: #589be3;
+    box-shadow: 0 0 5px rgba(149, 199, 244, 0.5);
+}
+
+/* LABELS */
+form label {
+    font-weight: 600;
+    font-size: 14px;
+}
+
+/* BUTTON */
+button {
+    width: 100%;
+    padding: 10px;
+    background: #353048;
+    border: none;
+    color: white;
+    font-size: 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #0f1320;
+}
+
+/* FORM PARAGRAPHS (Django form.as_p) */
+form p {
+    margin: 10px 0;
+}

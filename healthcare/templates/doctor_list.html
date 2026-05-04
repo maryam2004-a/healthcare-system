@@ -10,14 +10,24 @@
 
 <!-- Navbar -->
 <div class="navbar">
+
     <div class="logo">🏥 HealthCare</div>
 
     <div class="nav-links">
+
         <a href="/doctors/">Doctors</a>
         <a href="/book/">Booking</a>
+        <a href="/patients/">Patients</a> 
         <a href="/appointments/">Appointments</a>
-    
+        <a href="/billing/">Billing</a>
+
+        <form method="post" action="{% url 'logout' %}" class="logout-form">
+            {% csrf_token %}
+            <button type="submit" class="logout-btn">Logout</button>
+        </form>
+
     </div>
+
 </div>
 
 <div class="overlay"></div>

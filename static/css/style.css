@@ -27,6 +27,7 @@ body {
 /* =========================
    NAVBAR
 ========================= */
+/* NAVBAR */
 .navbar {
     display: flex;
     justify-content: space-between;
@@ -34,26 +35,53 @@ body {
 
     padding: 15px 30px;
     background: rgba(0,0,0,0.7);
-
     color: white;
 }
 
+/* LOGO */
 .logo {
     font-size: 20px;
     font-weight: bold;
 }
 
+/* LINKS CONTAINER */
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+/* LINKS */
 .nav-links a {
     color: rgba(255,255,255,0.5);
     text-decoration: none;
-    margin-left: 15px;
     font-weight: bold;
+    transition: 0.3s;
 }
 
 .nav-links a:hover {
     color: #00c2ff;
 }
 
+/* LOGOUT FORM */
+.logout-form {
+    display: inline;
+}
+
+/* LOGOUT BUTTON */
+.logout-btn {
+    background: none;
+    border: none;
+    color: rgba(255,255,255,0.5);
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+    font-size: 14px;
+}
+
+.logout-btn:hover {
+    color: #00c2ff;
+}
 /* =========================
    CONTAINER
 ========================= */
@@ -258,3 +286,4 @@ label {
     background: #fee2e2;
     color: #dc2626;
 }
+

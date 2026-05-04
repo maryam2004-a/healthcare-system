@@ -19,8 +19,5 @@ from django.urls import path , include
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('pages/' , include('pages.urls')), # http://127.0.0.1:8000/pages/index
-    path('members/' , include('members.urls')),
-    path('product/' , include('product.urls') ),
     path('', include('healthcare.urls')),
 ]

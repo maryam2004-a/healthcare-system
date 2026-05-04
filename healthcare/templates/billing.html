@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Billing Dashboard</title>
+    <link rel="stylesheet" href="\static\css\billing.css">
+</head>
+
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<div class="navbar">
+    <div class="logo">🏥 HealthCare</div>
+
+    <div class="nav-links">
+        <a href="/doctors/">Doctors</a>
+        <a href="/book/">Booking</a>
+        <a href="/appointments/">Appointments</a>
+        <a href="/billing/">Billing</a>
+
+        <!-- LOGOUT -->
+        <form method="post" action="{% url 'logout' %}" class="logout-form">
+            {% csrf_token %}
+            <button type="submit" class="logout-btn">Logout</button>
+        </form>
+    </div>
+</div>
+
+<!-- ===== MAIN CONTENT ===== -->
+<div class="container">
+
+    <h1>💳 Billing Dashboard</h1>
+
+    <!-- ===== STATS ===== -->
+    <div class="stats">
+        <div class="stat">
+            <h3>Total Revenue</h3>
+            <p>{{ total_revenue }} EGP</p>
+        </div>
+
+        <div class="stat">
+            <h3>Pending Invoices</h3>
+            <p>{{ pending }}</p>
+        </div>
+    </div>
+
+    <!-- ===== INVOICES ===== -->
+    <div class="invoices">
+
+        {% for i in invoices %}
+        <div class="invoice-card">
+
+            <!-- INFO -->
+            <div class="info">
+                <h3>Invoice #{{ i.id }}</h3>
+                <p><strong>Patient:</strong> {{ i.patient.user.first_name }}</p>
+                <p><strong>Doctor:</strong> {{ i.doctor }}</p>
+                <p><strong>Amount:</strong> {{ i.amount }} EGP</p>
+            </div>
+
+            <!-- ACTION -->
+            <div class="actions">
+                {% if i.is_paid %}
+                    <span class="paid">Paid</span>
+                {% else %}
+                    <form method="post" action="{% url 'pay_invoice' i.id %}">
+                        {% csrf_token %}
+                        <button type="submit" class="btn">Pay</button>
+                    </form>
+                {% endif %}
+            </div>
+
+        </div>
+        {% empty %}
+            <p style="text-align:center; color:gray;">No invoices found</p>
+        {% endfor %}
+
+    </div>
+
+</div>
+
+</body>
+</html>

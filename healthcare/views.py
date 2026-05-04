@@ -1,10 +1,11 @@
 from django.contrib.auth.forms import UserCreationForm
 from django.contrib.auth import login
-from django.shortcuts import render, redirect
+from django.shortcuts import render, redirect,get_object_or_404
 from django.utils.dateparse import parse_datetime
-
-from .models import Patient, Doctor, Appointment
-
+from .models import Patient, Doctor, Appointment,Invoice
+from django.db.models import Sum
+from .services import mark_invoice_paid
+from django.contrib.auth.decorators import login_required
 
 # =========================
 # REGISTER
@@ -100,3 +101,28 @@ def appointments(request):
         'appointments': appointments
     })
 
+
+
+
+def pay_invoice(request, invoice_id):
+    invoice = get_object_or_404(Invoice, id=invoice_id)
+
+    mark_invoice_paid(invoice)
+
+    return redirect('billing_dashboard')
+
+
+def billing_dashboard(request):
+    invoices = Invoice.objects.all()
+
+    total_revenue = Invoice.objects.filter(is_paid=True).aggregate(
+        Sum('amount')
+    )['amount__sum'] or 0
+
+    pending = Invoice.objects.filter(is_paid=False).count()
+
+    return render(request, 'billing.html', {
+        'invoices': invoices,
+        'total_revenue': total_revenue,
+        'pending': pending
+    })
